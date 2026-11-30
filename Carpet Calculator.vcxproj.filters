@@ -21,5 +21,16 @@
     <ClCompile Include="..\..\..\Downloads\main (1).cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="RoomDimension.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="RoomDimension.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="FeetInches.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
