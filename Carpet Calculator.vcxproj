@@ -142,9 +142,6 @@
     <ClCompile Include="..\..\..\Downloads\FeetInches (1).cpp" />
     <ClCompile Include="..\..\..\Downloads\main (1).cpp" />
   </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="..\..\..\Downloads\FeetInches (1).h" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
