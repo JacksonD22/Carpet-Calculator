@@ -139,8 +139,9 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\..\Downloads\FeetInches (1).cpp" />
-    <ClCompile Include="..\..\..\Downloads\main (1).cpp" />
+    <ClCompile Include="FeetInches.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="RoomCarpet.cpp" />
     <ClCompile Include="RoomDimension.cpp" />
   </ItemGroup>
   <ItemGroup>
