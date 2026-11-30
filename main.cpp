@@ -1,54 +1,85 @@
-// FeetInches, Version 5 Example, operator overloading, relational operators, and type conversion.
 #include <iostream>
+#include <iomanip>
+#include <string>
 #include "FeetInches.h"
+#include "RoomDimension.h"
+#include "RoomCarpet.h"
 
 using namespace std;
 
+bool readMeasurement(const string& label, FeetInches& result)
+{
+	int feet, inches;
+
+	cout << label << " feet: ";
+	if (!(cin >> feet))
+	{
+		cout << "Error\n";
+		return false;
+	}
+	cout << label << " inches: ";
+	if (!(cin >> inches))
+	{
+		cout << "Error\n";
+		return false;
+	}
+	if (feet < 0 || inches < 0)
+	{
+		cout << "Error: " << label << " shouldnt be negative.\n";
+		return false;
+	}
+
+	result = FeetInches(feet, inches);
+	return true;
+}
+
+void demonstrateFeetInches()
+{
+	FeetInches original(5, 6);
+	FeetInches copy(original);                   
+	cout << "original: " << original << "\n";
+	cout << "copy    : " << copy << "\n";
+
+	copy.setFeet(9);
+	copy.setInches(1);
+	cout << "Changed copy to " << copy << ",\n" << "Original is " << original << "\n";
+
+	FeetInches a(5, 6), b(4, 3);
+	double area = a * b; 
+	cout << a << " * " << b << " = " << area << " square feet (expected 23.375)\n\n";
+}
+
 int main()
 {
-    FeetInches obj1(5, 8);
-    FeetInches obj2(3, 4);
-    FeetInches obj3, obj4;
+	demonstrateFeetInches();
 
-    cout << "Demonstrating the overloaded + operator (and stream insertion operator, <<):\n";
-    obj3 = obj1 + obj2;
-    cout << obj1 << " + " << obj2 << " = " << obj3 << endl << endl;
+	FeetInches length, width;
+	if (!readMeasurement("Room length", length) ||
+		!readMeasurement("Room width", width))
+		return 1;
 
-	cout << "Demonstrating the overloaded - operator:\n";
-	obj4 = obj1 - obj2;
-	cout << obj1 << " - " << obj2 << " = " << obj4 << endl << endl;
+	double price;
+	cout << "Carpet price per square foot: $";
+	if (!(cin >> price))
+	{
+		cout << "Error\n";
+		return 1;
+	}
+	if (price <= 0)
+	{
+		cout << "Error\n";
+		return 1;
+	}
 
-	cout << "Demonstrating the overloaded relational operators:\n";
-    // Compare the two objects.
+	RoomDimension room(length, width);
+	RoomCarpet carpet(&room, price);
 
-    if (obj1 > obj2)
-        cout << obj1 << " is greater than " << obj2 << endl;
-    else
-		cout << obj1 << " is not greater than " << obj2 << endl;
+	cout << fixed << setprecision(2);
+	cout << "\nRoom length : " << length << "\n";
+	cout << "Room width  : " << width << "\n";
+	cout << "Room area   : " << room.getArea() << " square feet\n";
+	cout << "Carpet price: $" << price << " per square foot\n";
+	cout << "Total cost  : $" << carpet.getTotalCost() << "\n";
 
-    if (obj1 < obj2)
-        cout << obj1 << " is less than " << obj2 << endl;
-    else
-        cout << obj1 << " is not less than " << obj2 << endl;
-
-    if (static_cast<double>(obj1) == static_cast<double>(obj2))
-       cout << obj1 << " is equal to " << obj2 << endl;
-    else
-       cout << obj1 << " is not equal to " << obj2 << endl << endl;
-
-    cout << "Demonstrating the extraction operator >> overload and type conversion\n";
-        
-    FeetInches distance;
-
-    cout << "Enter a distance in feet and inches:\n";
-    cin >> distance;
-
-    double d = static_cast<double>(distance);
-    int i = static_cast<int>(distance);
-
-    cout << "The value " << distance;
-    cout << " is equivalent to " << d << " feet\n";
-    cout << "or " << i << " feet, rounded down.\n";
-
-    return 0;
+	return 0;
 }
