@@ -32,5 +32,8 @@
     <ClInclude Include="FeetInches.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="RoomCarpet.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
